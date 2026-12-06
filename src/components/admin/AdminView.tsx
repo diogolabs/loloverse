@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import {
   Calculator,
   CheckCircle2,
+  FileCheck2,
   KeyRound,
   Plus,
   Scale,
@@ -25,6 +26,7 @@ import {
 } from "@/types";
 import { InviteManager } from "@/components/coordinator/InviteManager";
 import { EconomyAudit } from "@/components/coordinator/EconomyAudit";
+import { SecretariatMockupPanel } from "@/components/admin/SecretariatMockupPanel";
 import { SketchAvatar } from "@/components/shared/SketchAvatar";
 
 function simulateAverage(
@@ -77,7 +79,7 @@ export function AdminView() {
   } = useLoloverse();
 
   const [tab, setTab] = useState<
-    "users" | "classes" | "formulas" | "invites" | "audit"
+    "users" | "classes" | "secretaria" | "formulas" | "invites" | "audit"
   >("users");
 
   // Filtros Contas & Permissões
@@ -233,6 +235,18 @@ export function AdminView() {
           >
             <School className="w-4 h-4" />
             Turmas & Séries ({state.classes.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("secretaria")}
+            className={`sketch-btn px-3.5 py-2 text-xs sm:text-sm ${
+              tab === "secretaria"
+                ? "bg-[#10B981] text-zinc-950"
+                : "bg-white text-zinc-700 hover:bg-emerald-50"
+            }`}
+          >
+            <FileCheck2 className="w-4 h-4" />
+            Secretaria & Matrículas ({state.enrollments?.length || 0})
           </button>
           <button
             type="button"
@@ -947,6 +961,7 @@ export function AdminView() {
         </div>
       )}
 
+      {tab === "secretaria" && <SecretariatMockupPanel />}
       {tab === "invites" && <InviteManager />}
       {tab === "audit" && <EconomyAudit />}
     </div>

@@ -104,6 +104,7 @@ const EMPTY_STATE: LoloverseState = {
   topics: [],
   classes: [],
   students: [],
+  enrollments: [],
   quests: [],
   dynamicPaths: [],
   pathSteps: [],
@@ -597,6 +598,7 @@ export function LoloverseProvider({ children }: { children: React.ReactNode }) {
       accounts: mappedAccounts,
       classes: mappedClasses,
       students: mappedStudents,
+      enrollments: prev.enrollments || [],
       quests: questRecs.map((q) =>
         mapQuest(q, completionsByQuest.get(q.id) || [])
       ),
@@ -674,7 +676,13 @@ export function LoloverseProvider({ children }: { children: React.ReactNode }) {
           Array.isArray(parsed.categories) &&
           Array.isArray(parsed.topics)
         ) {
-          setState({ ...INITIAL_STATE, ...parsed });
+          setState({
+            ...INITIAL_STATE,
+            ...parsed,
+            enrollments: Array.isArray(parsed.enrollments)
+              ? parsed.enrollments
+              : INITIAL_STATE.enrollments,
+          });
         }
       }
       const savedSession = window.sessionStorage.getItem(SESSION_KEY);

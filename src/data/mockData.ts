@@ -4,8 +4,10 @@ import {
   ChannelCategory,
   ChannelTopic,
   ChatChannel,
+  ClassRoom,
   DynamicPath,
   EngagementPillar,
+  EnrollmentRecord,
   GradeComponent,
   GradingPolicy,
   LoloverseState,
@@ -556,7 +558,190 @@ const RAW_INITIAL_STUDENTS: Omit<Student, "bnccAttributes" | "topSpecialties" | 
   },
 ];
 
-const INITIAL_STUDENTS: Student[] = RAW_INITIAL_STUDENTS.map((raw) => {
+const INITIAL_CLASSES: ClassRoom[] = [
+  // Fundamental I (Manhã)
+  {
+    id: "class-1a",
+    code: "1a",
+    name: "1º Ano A - Alfabetização & Descobertas",
+    grade: "1º Ano EF",
+    segment: "fund1",
+    teacherId: "acc-prof-patricia",
+    teacherName: "Profa. Patrícia Lima",
+    period: "Manhã",
+    room: "Sala 01",
+    active: true,
+  },
+  {
+    id: "class-2a",
+    code: "2a",
+    name: "2º Ano A - Leitura & Jogos Lógicos",
+    grade: "2º Ano EF",
+    segment: "fund1",
+    teacherId: "acc-prof-daniela",
+    teacherName: "Profa. Daniela Costa",
+    period: "Manhã",
+    room: "Sala 02",
+    active: true,
+  },
+  {
+    id: "class-3a",
+    code: "3a",
+    name: "3º Ano A - Narrativas & Natureza",
+    grade: "3º Ano EF",
+    segment: "fund1",
+    teacherId: "acc-prof-renata",
+    teacherName: "Profa. Renata Souza",
+    period: "Manhã",
+    room: "Sala 03",
+    active: true,
+  },
+  {
+    id: "class-4a",
+    code: "4a",
+    name: "4º Ano A - Experimentos & Território",
+    grade: "4º Ano EF",
+    segment: "fund1",
+    teacherId: "acc-prof-bruno",
+    teacherName: "Prof. Bruno Ferreira",
+    period: "Manhã",
+    room: "Sala 04",
+    active: true,
+  },
+  {
+    id: "class-5a",
+    code: "5a",
+    name: "5º Ano A - Projetos & Cidadania",
+    grade: "5º Ano EF",
+    segment: "fund1",
+    teacherId: "acc-prof-fernanda",
+    teacherName: "Profa. Fernanda Rocha",
+    period: "Manhã",
+    room: "Sala 05",
+    active: true,
+  },
+  // Fundamental II (Manhã)
+  {
+    id: "class-6a",
+    code: "6a",
+    name: "6º Ano A - Investigação & Cultura",
+    grade: "6º Ano EF",
+    segment: "fund2",
+    teacherId: "acc-prof-thiago",
+    teacherName: "Prof. Thiago Martins",
+    period: "Manhã",
+    room: "Sala 11",
+    active: true,
+  },
+  {
+    id: "class-7a",
+    code: "7a",
+    name: "7º Ano A - Linguagens & Dados",
+    grade: "7º Ano EF",
+    segment: "fund2",
+    teacherId: "acc-prof-juliana",
+    teacherName: "Profa. Juliana Alves",
+    period: "Manhã",
+    room: "Sala 12",
+    active: true,
+  },
+  {
+    id: "class-8a",
+    code: "8a",
+    name: "8º Ano A - Robótica & Maker",
+    grade: "8º Ano EF",
+    segment: "fund2",
+    teacherId: "acc-prof-rafael",
+    teacherName: "Prof. Rafael Andrade",
+    period: "Manhã",
+    room: "Lab Maker 02",
+    active: true,
+  },
+  {
+    id: "class-9b",
+    code: "9b",
+    name: "9º Ano B - Ciências & Sustentabilidade",
+    grade: "9º Ano EF",
+    segment: "fund2",
+    teacherId: "acc-prof-camila",
+    teacherName: "Profa. Camila Nogueira",
+    period: "Manhã",
+    room: "Sala 14",
+    active: true,
+  },
+  // Ensino Médio (Tarde)
+  {
+    id: "class-1em",
+    code: "1em",
+    name: "1ª Série EM - Empreendedorismo Digital",
+    grade: "1ª Série EM",
+    segment: "em",
+    teacherId: "acc-prof-marcos",
+    teacherName: "Prof. Marcos Tavares",
+    period: "Tarde",
+    room: "Espaço Inovação",
+    active: true,
+  },
+  {
+    id: "class-2em",
+    code: "2em",
+    name: "2ª Série EM - Pesquisa & Tecnologia",
+    grade: "2ª Série EM",
+    segment: "em",
+    teacherId: "acc-prof-andre",
+    teacherName: "Prof. André Carvalho",
+    period: "Tarde",
+    room: "Lab Ciências 01",
+    active: true,
+  },
+  {
+    id: "class-3em",
+    code: "3em",
+    name: "3ª Série EM - Pré-Universitário & Projeto de Vida",
+    grade: "3ª Série EM",
+    segment: "em",
+    teacherId: "acc-prof-leticia",
+    teacherName: "Profa. Letícia Barbosa",
+    period: "Tarde",
+    room: "Auditório 01",
+    active: true,
+  },
+];
+
+const GENERATED_FIRST_NAMES = [
+  "Alice", "Arthur", "Bernardo", "Caio", "Cecília", "Clara", "Daniel", "Eduardo",
+  "Emanuel", "Esther", "Felipe", "Giovanna", "Guilherme", "Gustavo", "Heitor", "Heloísa",
+  "Henrique", "Igor", "Isabela", "João", "Joaquim", "Júlia", "Kauã", "Laura",
+  "Lavínia", "Leonardo", "Lívia", "Lorena", "Luana", "Lucca", "Manuela", "Marcelo",
+  "Maria", "Mateus", "Melissa", "Miguel", "Murilo", "Natália", "Nicolas", "Nicole",
+  "Otávio", "Paulo", "Pietro", "Rafael", "Raissa", "Rebeca", "Rodrigo", "Samuel",
+  "Sarah", "Thiago", "Valentina", "Vinícius", "Vitor", "Yasmin",
+];
+
+const GENERATED_LAST_NAMES = [
+  "Almeida", "Azevedo", "Barbosa", "Barros", "Batista", "Borges", "Campos", "Cardoso",
+  "Carvalho", "Castro", "Correia", "Costa", "Cunha", "Dias", "Duarte", "Farias",
+  "Fernandes", "Ferreira", "Freitas", "Gomes", "Gonçalves", "Lima", "Lopes", "Machado",
+  "Marques", "Martins", "Medeiros", "Melo", "Mendes", "Monteiro", "Moraes", "Moreira",
+  "Moura", "Nascimento", "Nunes", "Oliveira", "Peixoto", "Pereira", "Pinto", "Ramos",
+  "Reis", "Ribeiro", "Rocha", "Rodrigues", "Santana", "Santos", "Silva", "Soares",
+  "Souza", "Teixeira", "Vieira",
+];
+
+const GENERATED_ROLE_TITLES = [
+  "Explorador(a) Curioso(a)",
+  "Guardião(ã) do Saber",
+  "Artífice de Ideias",
+  "Estrategista de Turma",
+  "Pesquisador(a) Júnior",
+  "Construtor(a) Colaborativo(a)",
+];
+
+const GENERATED_AVATAR_COLORS = [
+  "#FACC15", "#3B82F6", "#10B981", "#8B5CF6", "#FB923C", "#F43F5E", "#14B8A6", "#6366F1",
+];
+
+const BASE_INITIAL_STUDENTS: Student[] = RAW_INITIAL_STUDENTS.map((raw) => {
   const attrs = deriveBnccFromPillars(raw.pillars);
   // Demonstra o estado neutro "A explorar" em competências ainda sem evidência em perfis iniciais
   if (raw.id === "stu-pedro" || raw.id === "stu-davi") {
@@ -572,6 +757,71 @@ const INITIAL_STUDENTS: Student[] = RAW_INITIAL_STUDENTS.map((raw) => {
     unlockedTitles: [raw.roleTitle, "Aventureiro(a) Maker", "Jovem Cientista"],
   };
 });
+
+function buildAllStudents(): Student[] {
+  const result: Student[] = [...BASE_INITIAL_STUDENTS];
+  let seq = 0;
+
+  for (const cls of INITIAL_CLASSES) {
+    const existingCount = result.filter((s) => s.classId === cls.id).length;
+    const needed = Math.max(0, 10 - existingCount);
+
+    for (let i = 0; i < needed; i++) {
+      seq += 1;
+      const first = GENERATED_FIRST_NAMES[(seq * 7 + i * 3) % GENERATED_FIRST_NAMES.length];
+      const last = GENERATED_LAST_NAMES[(seq * 11 + i * 5) % GENERATED_LAST_NAMES.length];
+      const fullName = `${first} ${last}`;
+      const roleTitle = GENERATED_ROLE_TITLES[seq % GENERATED_ROLE_TITLES.length];
+      const avatarColor = GENERATED_AVATAR_COLORS[seq % GENERATED_AVATAR_COLORS.length];
+
+      const basePillar = 68 + ((seq * 5 + i * 3) % 27);
+      const pillars = {
+        proposito: Math.min(98, basePillar + (seq % 7)),
+        maestria: Math.min(98, basePillar + ((seq + 2) % 9) - 2),
+        criatividade: Math.min(98, basePillar + ((seq + 4) % 8) - 1),
+        social: Math.min(98, basePillar + ((seq + 1) % 6)),
+      };
+      const attrs = deriveBnccFromPillars(pillars);
+      const level = 2 + (seq % 6);
+      const xp = 120 + ((seq * 37) % 340);
+      const hp = seq % 13 === 0 ? 64 : 84 + (seq % 17);
+      const avg = Number((6.6 + ((seq * 7) % 31) / 10).toFixed(1));
+      const attRate = seq % 14 === 0 ? 78 : 88 + (seq % 12);
+
+      result.push({
+        id: `stu-${cls.code || cls.id}-${i + 1}`,
+        name: fullName,
+        classId: cls.id,
+        avatarSeed: 100 + seq,
+        avatarColor,
+        roleTitle,
+        unlockedTitles: [roleTitle, "Aventureiro(a) Maker"],
+        level,
+        xp,
+        xpToNext: level * 150,
+        hp,
+        maxHp: 100,
+        gold: 45 + ((seq * 19) % 160),
+        attendanceToday: seq % 15 === 0 ? "atraso" : "presente",
+        attendanceRate: attRate,
+        bimesterAverage: avg,
+        previousAverage: Number(Math.max(5.5, avg - 0.3).toFixed(1)),
+        deliveryRate: 76 + (seq % 24),
+        streakDays: 2 + (seq % 12),
+        onlineStatus: seq % 4 === 0 ? "estudando" : seq % 3 === 0 ? "online" : "offline",
+        pillars,
+        bnccAttributes: attrs,
+        topSpecialties: getTopSpecialties(attrs, 2),
+        badges: seq % 2 === 0 ? ["Presença Firme"] : ["Trabalho em Equipe"],
+        interventionsCount: hp < 70 ? 1 : 0,
+      });
+    }
+  }
+
+  return result;
+}
+
+const INITIAL_STUDENTS: Student[] = buildAllStudents();
 
 function slugifyFirstName(name: string): string {
   return name
@@ -634,7 +884,167 @@ const INITIAL_ACCOUNTS: Account[] = [
     workShift: "Todos",
     active: true,
     allowPasswordLogin: true,
-    bio: "Administração Geral · Contas, Séries & Fórmulas",
+    bio: "Administração Geral · Contas, Séries, Secretaria & Fórmulas",
+  },
+  // Coordenadores (1 por segmento)
+  {
+    id: "acc-coord-clara",
+    username: "coord.clara",
+    email: "clara@loloverse.edu.br",
+    password: "123",
+    displayName: "Coord. Clara Mendes",
+    role: "coordinator",
+    avatarSeed: 24,
+    avatarColor: "#F59E0B",
+    segment: "fund1",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Coordenação Pedagógica · Fundamental I (1º ao 5º Ano)",
+  },
+  {
+    id: "acc-coord-helena",
+    username: "coord.helena",
+    email: "helena@loloverse.edu.br",
+    password: "123",
+    displayName: "Coord. Helena Prado",
+    role: "coordinator",
+    avatarSeed: 21,
+    avatarColor: "#8B5CF6",
+    segment: "fund2",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Coordenação Pedagógica · Fundamental II (6º ao 9º Ano)",
+  },
+  {
+    id: "acc-coord-roberto",
+    username: "coord.roberto",
+    email: "roberto@loloverse.edu.br",
+    password: "123",
+    displayName: "Coord. Roberto Queiroz",
+    role: "coordinator",
+    avatarSeed: 25,
+    avatarColor: "#EC4899",
+    segment: "em",
+    workShift: "Tarde",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Coordenação Pedagógica · Ensino Médio (1ª à 3ª Série)",
+  },
+  // Professores — Fundamental I
+  {
+    id: "acc-prof-patricia",
+    username: "prof.patricia",
+    email: "patricia@loloverse.edu.br",
+    password: "123",
+    displayName: "Profa. Patrícia Lima",
+    role: "teacher",
+    avatarSeed: 26,
+    avatarColor: "#F59E0B",
+    classId: "class-1a",
+    segment: "fund1",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Professora Regente · 1º Ano EF",
+  },
+  {
+    id: "acc-prof-daniela",
+    username: "prof.daniela",
+    email: "daniela@loloverse.edu.br",
+    password: "123",
+    displayName: "Profa. Daniela Costa",
+    role: "teacher",
+    avatarSeed: 27,
+    avatarColor: "#14B8A6",
+    classId: "class-2a",
+    segment: "fund1",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Professora Regente · 2º Ano EF",
+  },
+  {
+    id: "acc-prof-renata",
+    username: "prof.renata",
+    email: "renata@loloverse.edu.br",
+    password: "123",
+    displayName: "Profa. Renata Souza",
+    role: "teacher",
+    avatarSeed: 28,
+    avatarColor: "#8B5CF6",
+    classId: "class-3a",
+    segment: "fund1",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Professora Regente · 3º Ano EF",
+  },
+  {
+    id: "acc-prof-bruno",
+    username: "prof.bruno",
+    email: "bruno@loloverse.edu.br",
+    password: "123",
+    displayName: "Prof. Bruno Ferreira",
+    role: "teacher",
+    avatarSeed: 29,
+    avatarColor: "#3B82F6",
+    classId: "class-4a",
+    segment: "fund1",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Professor Regente · 4º Ano EF",
+  },
+  {
+    id: "acc-prof-fernanda",
+    username: "prof.fernanda",
+    email: "fernanda@loloverse.edu.br",
+    password: "123",
+    displayName: "Profa. Fernanda Rocha",
+    role: "teacher",
+    avatarSeed: 30,
+    avatarColor: "#10B981",
+    classId: "class-5a",
+    segment: "fund1",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Professora Regente · 5º Ano EF",
+  },
+  // Professores — Fundamental II
+  {
+    id: "acc-prof-thiago",
+    username: "prof.thiago",
+    email: "thiago@loloverse.edu.br",
+    password: "123",
+    displayName: "Prof. Thiago Martins",
+    role: "teacher",
+    avatarSeed: 31,
+    avatarColor: "#6366F1",
+    classId: "class-6a",
+    segment: "fund2",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Professor de História & Projetos · 6º Ano EF",
+  },
+  {
+    id: "acc-prof-juliana",
+    username: "prof.juliana",
+    email: "juliana@loloverse.edu.br",
+    password: "123",
+    displayName: "Profa. Juliana Alves",
+    role: "teacher",
+    avatarSeed: 32,
+    avatarColor: "#EC4899",
+    classId: "class-7a",
+    segment: "fund2",
+    workShift: "Manhã",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Professora de Língua Portuguesa · 7º Ano EF",
   },
   {
     id: "acc-prof-rafael",
@@ -650,7 +1060,7 @@ const INITIAL_ACCOUNTS: Account[] = [
     workShift: "Manhã",
     active: true,
     allowPasswordLogin: true,
-    bio: "Professor de Robótica, Maker e Matemática",
+    bio: "Professor de Robótica, Maker e Matemática · 8º Ano EF",
   },
   {
     id: "acc-prof-camila",
@@ -666,8 +1076,9 @@ const INITIAL_ACCOUNTS: Account[] = [
     workShift: "Manhã",
     active: true,
     allowPasswordLogin: true,
-    bio: "Professora de Ciências & Sustentabilidade",
+    bio: "Professora de Ciências & Sustentabilidade · 9º Ano EF",
   },
+  // Professores — Ensino Médio
   {
     id: "acc-prof-marcos",
     username: "prof.marcos",
@@ -682,44 +1093,72 @@ const INITIAL_ACCOUNTS: Account[] = [
     workShift: "Tarde",
     active: true,
     allowPasswordLogin: true,
-    bio: "Professor de Empreendedorismo & Projeto de Vida (EM)",
+    bio: "Professor de Empreendedorismo & Projeto de Vida · 1ª Série EM",
   },
   {
-    id: "acc-coord-helena",
-    username: "coord.helena",
-    email: "helena@loloverse.edu.br",
+    id: "acc-prof-andre",
+    username: "prof.andre",
+    email: "andre@loloverse.edu.br",
     password: "123",
-    displayName: "Coord. Helena Prado",
-    role: "coordinator",
-    avatarSeed: 21,
-    avatarColor: "#8B5CF6",
-    segment: "fund2",
-    workShift: "Manhã",
+    displayName: "Prof. André Carvalho",
+    role: "teacher",
+    avatarSeed: 33,
+    avatarColor: "#0EA5E9",
+    classId: "class-2em",
+    segment: "em",
+    workShift: "Tarde",
     active: true,
     allowPasswordLogin: true,
-    bio: "Coordenação Pedagógica · Fundamental II (Manhã)",
+    bio: "Professor de Física & Pesquisa Científica · 2ª Série EM",
   },
-  ...INITIAL_STUDENTS.map((stu): Account => {
-    const first = slugifyFirstName(stu.name);
-    const isEm = stu.classId === "class-1em";
-    return {
-      id: `acc-${stu.id}`,
-      username: first,
-      email: `${first}@aluno.loloverse.edu.br`,
-      password: "123",
-      displayName: stu.name,
-      role: "student",
-      avatarSeed: stu.avatarSeed,
-      avatarColor: stu.avatarColor,
-      studentId: stu.id,
-      classId: stu.classId,
-      segment: isEm ? "em" : "fund2",
-      workShift: isEm ? "Tarde" : "Manhã",
-      active: true,
-      allowPasswordLogin: true,
-      bio: stu.roleTitle,
-    };
-  }),
+  {
+    id: "acc-prof-leticia",
+    username: "prof.leticia",
+    email: "leticia@loloverse.edu.br",
+    password: "123",
+    displayName: "Profa. Letícia Barbosa",
+    role: "teacher",
+    avatarSeed: 34,
+    avatarColor: "#F43F5E",
+    classId: "class-3em",
+    segment: "em",
+    workShift: "Tarde",
+    active: true,
+    allowPasswordLogin: true,
+    bio: "Professora de Redação & Projeto de Vida · 3ª Série EM",
+  },
+  ...(() => {
+    const usedUsernames = new Set<string>();
+    const classMap = new Map(INITIAL_CLASSES.map((c) => [c.id, c]));
+    return INITIAL_STUDENTS.map((stu): Account => {
+      const first = slugifyFirstName(stu.name);
+      const cls = classMap.get(stu.classId);
+      const isOriginal = BASE_INITIAL_STUDENTS.some((b) => b.id === stu.id);
+      let username = first;
+      if (!isOriginal || usedUsernames.has(username)) {
+        const suffix = stu.id.replace("stu-", "");
+        username = `${first}.${suffix}`;
+      }
+      usedUsernames.add(username);
+      return {
+        id: `acc-${stu.id}`,
+        username,
+        email: `${username}@aluno.loloverse.edu.br`,
+        password: "123",
+        displayName: stu.name,
+        role: "student",
+        avatarSeed: stu.avatarSeed,
+        avatarColor: stu.avatarColor,
+        studentId: stu.id,
+        classId: stu.classId,
+        segment: cls?.segment || "fund2",
+        workShift: cls?.period || "Manhã",
+        active: true,
+        allowPasswordLogin: true,
+        bio: stu.roleTitle,
+      };
+    });
+  })(),
 ];
 
 const INITIAL_STUDY_ROOMS: StudyRoom[] = [
@@ -1285,6 +1724,57 @@ const INITIAL_SCHEDULE_SLOTS: ScheduleSlot[] = [
   },
 ];
 
+const GUARDIAN_PREFIXES = [
+  "Ana Paula", "Carlos Eduardo", "Mariana", "Ricardo", "Patrícia",
+  "Fernando", "Luciana", "Marcelo", "Beatriz", "Rodrigo",
+];
+
+const INITIAL_ENROLLMENTS: EnrollmentRecord[] = INITIAL_STUDENTS.map(
+  (stu, idx): EnrollmentRecord => {
+    const cls = INITIAL_CLASSES.find((c) => c.id === stu.classId) || INITIAL_CLASSES[0];
+    const lastName = stu.name.split(" ").slice(1).join(" ") || "Silva";
+    const guardianFirst = GUARDIAN_PREFIXES[idx % GUARDIAN_PREFIXES.length];
+    const guardianName = `${guardianFirst} ${lastName}`;
+    const hasPendingDoc = idx % 17 === 4;
+    const protocolNum = String(idx + 1).padStart(4, "0");
+
+    return {
+      id: `enr-${stu.id}`,
+      protocol: `MAT-2026-${protocolNum}`,
+      studentId: stu.id,
+      studentName: stu.name,
+      classId: cls.id,
+      grade: cls.grade,
+      segment: cls.segment,
+      shift: cls.period,
+      status: hasPendingDoc ? "pendente_docs" : "ativa",
+      enrolledAt: `2026-01-${String(10 + (idx % 18)).padStart(2, "0")}`,
+      guardianName,
+      guardianRelation: idx % 3 === 0 ? "Pai" : "Mãe",
+      guardianPhone: `(11) 9${String(8100 + idx * 13).slice(0, 4)}-${String(1000 + idx * 37).slice(0, 4)}`,
+      financialGuardianName: guardianName,
+      contractNotice45DaysAck: true,
+      documents: {
+        birthCertOrRg: true,
+        studentCpf: true,
+        schoolHistory: !hasPendingDoc,
+        vaccinationCard: true,
+        proofOfResidence: true,
+        guardianIdAndCpf: true,
+      },
+      lgpdConsent: {
+        academicDataConsent: true,
+        imageUseConsent: idx % 5 !== 0,
+        healthInfoConsent: true,
+        thirdPartyAppsConsent: idx % 4 !== 0,
+        signedBy: guardianName,
+        signedAt: `2026-01-${String(10 + (idx % 18)).padStart(2, "0")}`,
+      },
+      healthAlertNote: idx % 19 === 0 ? "Alergia a amendoim (uso escolar restrito)" : undefined,
+    };
+  }
+);
+
 export const INITIAL_STATE: LoloverseState = {
   accounts: INITIAL_ACCOUNTS,
   studyRooms: INITIAL_STUDY_ROOMS,
@@ -1302,45 +1792,9 @@ export const INITIAL_STATE: LoloverseState = {
   studentFeed: INITIAL_STUDENT_FEED,
   selectedClassId: "class-8a",
   activeStudentId: "stu-sofia",
-  classes: [
-    {
-      id: "class-8a",
-      code: "8a",
-      name: "8º Ano A - Robótica & Maker",
-      grade: "8º Ano EF",
-      segment: "fund2",
-      teacherId: "acc-prof-rafael",
-      teacherName: "Prof. Rafael Andrade",
-      period: "Manhã",
-      room: "Lab Maker 02",
-      active: true,
-    },
-    {
-      id: "class-9b",
-      code: "9b",
-      name: "9º Ano B - Ciências & Sustentabilidade",
-      grade: "9º Ano EF",
-      segment: "fund2",
-      teacherId: "acc-prof-camila",
-      teacherName: "Profa. Camila Nogueira",
-      period: "Manhã",
-      room: "Sala 14",
-      active: true,
-    },
-    {
-      id: "class-1em",
-      code: "1em",
-      name: "1º Ano EM - Empreendedorismo Digital",
-      grade: "1º Ano EM",
-      segment: "em",
-      teacherId: "acc-prof-marcos",
-      teacherName: "Prof. Marcos Tavares",
-      period: "Tarde",
-      room: "Espaço Inovação",
-      active: true,
-    },
-  ],
+  classes: INITIAL_CLASSES,
   students: INITIAL_STUDENTS,
+  enrollments: INITIAL_ENROLLMENTS,
   quests: [
     {
       id: "q-boss-feira",

@@ -409,6 +409,51 @@ export interface ToastItem {
   variant: "success" | "warning" | "info" | "danger";
 }
 
+export type EnrollmentStatus =
+  | "ativa"
+  | "pendente_docs"
+  | "transferido"
+  | "trancado";
+
+export interface EnrollmentDocumentCheck {
+  birthCertOrRg: boolean;
+  studentCpf: boolean;
+  schoolHistory: boolean;
+  vaccinationCard: boolean;
+  proofOfResidence: boolean;
+  guardianIdAndCpf: boolean;
+}
+
+export interface LgpdConsentRecord {
+  academicDataConsent: boolean;
+  imageUseConsent: boolean;
+  healthInfoConsent: boolean;
+  thirdPartyAppsConsent: boolean;
+  signedBy: string;
+  signedAt: string;
+}
+
+export interface EnrollmentRecord {
+  id: string;
+  protocol: string;
+  studentId: string;
+  studentName: string;
+  classId: string;
+  grade: string;
+  segment: SchoolSegment;
+  shift: WorkShift;
+  status: EnrollmentStatus;
+  enrolledAt: string;
+  guardianName: string;
+  guardianRelation: string;
+  guardianPhone: string;
+  financialGuardianName: string;
+  contractNotice45DaysAck: boolean;
+  documents: EnrollmentDocumentCheck;
+  lgpdConsent: LgpdConsentRecord;
+  healthAlertNote?: string;
+}
+
 export interface LoloverseState {
   accounts: Account[];
   studyRooms: StudyRoom[];
@@ -417,6 +462,7 @@ export interface LoloverseState {
   topics: ChannelTopic[];
   classes: ClassRoom[];
   students: Student[];
+  enrollments: EnrollmentRecord[];
   quests: Quest[];
   dynamicPaths: DynamicPath[];
   pathSteps: PathStep[];
